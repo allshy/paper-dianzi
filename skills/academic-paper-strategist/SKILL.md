@@ -1,13 +1,13 @@
 ---
 name: academic-paper-strategist
-description: Use when the user needs to plan, de-risk, or ground a software engineering / computer science undergraduate thesis from a real codebase before final writing. Trigger for requests such as "根据项目写毕业论文", "先做论文大纲", "用真实项目材料规划论文", "检查论文是否脱离代码", "根据检测报告降查重", "根据AIGC报告改写定稿", "继续在手改初稿上改", or when an existing draft thesis must be reworked against a school format sample. Produces an evidence-backed outline, chapter rewrite plan, figure plan, and handoff package for academic-paper-composer.
+description: Use when the user needs to plan, de-risk, or ground an undergraduate thesis from a real project before final writing, especially software engineering, computer science, electronics engineering, embedded systems, STM32/MCU firmware, sensors, circuits, IoT devices, smart watches/bracelets, smart vehicles, or prototype-based projects. Trigger for requests such as "根据项目写毕业论文", "先做论文大纲", "用真实项目材料规划论文", "检查论文是否脱离代码/电路/实物", "根据检测报告降查重", "根据AIGC报告改写定稿", "继续在手改初稿上改", or when an existing draft thesis must be reworked against a school format sample. Produces an evidence-backed outline, chapter rewrite plan, figure/table/test plan, and handoff package for academic-paper-composer.
 ---
 
 # Academic Paper Strategist
 
 ## Overview
 
-This is the planning skill for Codex-based software engineering theses. Use it before drafting or finalizing a thesis from a real repository. Its job is to reduce hallucination risk, map project evidence to chapters, and define only the claims, figures, tables, and tests that can be justified by the actual codebase and supplied school format sample.
+This is the planning skill for project-grounded undergraduate theses. Use it before drafting or finalizing a thesis from a real repository, embedded firmware project, circuit/prototype project, or existing draft. Its job is to reduce hallucination risk, map project evidence to chapters, and define only the claims, figures, tables, and tests that can be justified by the actual codebase, hardware evidence, prototype evidence, and supplied school format sample.
 
 **Companion flow**:
 1. `academic-paper-strategist` - planning, evidence mapping, rewrite scope
@@ -20,7 +20,7 @@ Do not skip the strategist step when the user asks for a submission-ready underg
 
 ## Core Rules
 
-- Read project evidence before outlining. Prefer repository files, SQL, config, docs, controllers, services, entities, and the existing draft.
+- Read project evidence before outlining. For software projects, prefer repository files, SQL, config, docs, controllers, services, and entities. For embedded/electronics projects, prefer firmware, `.ioc` files, peripheral initialization, drivers, schematics, pin tables, datasheets, prototype photos, and test records. Treat the existing draft as secondary evidence.
 - Treat the existing draft as untrusted input. Keep only what can be supported by project evidence.
 - If the user has already hand-edited part of a draft, treat that working draft as a protected artifact and plan around it instead of blindly replacing the whole manuscript.
 - If the user provides plagiarism, similarity, or AIGC detection reports, treat them as rewrite-priority signals, not as sources of truth about the project. Load `references/detection-report-rewrite-playbook.md` when this applies.
@@ -29,18 +29,18 @@ Do not skip the strategist step when the user asks for a submission-ready underg
   - `references/project-grounding-rules.md`
   - `references/finalization-task-rules.md`
 - Load `references/draft-salvage-handoff-playbook.md` when the user wants to continue a partially edited draft, keep original figures/tables, or add running-system screenshots.
-- Never invent features, APIs, data tables, performance numbers, deployment scale, user scale, concurrency benchmarks, or test results.
+- Never invent features, APIs, data tables, hardware modules, circuit components, pin numbers, performance numbers, deployment scale, user scale, concurrency benchmarks, measurement data, or test results.
 - Reframe "innovation" conservatively as engineering highlights, implementation choices, integration value, or maintainability benefits.
-- Only plan figures that are supported by code or project docs. Omit unsupported diagrams.
+- Only plan figures that are supported by code, circuit/prototype evidence, or project docs. Omit unsupported diagrams.
 - Keep the thesis compatible with an automatic table of contents and school-required front matter.
 
-## Embedded STM32 / Electronics Thesis Mode
+## Embedded / Electronics Thesis Mode
 
-When the project or user request involves STM32, single-chip microcontrollers, embedded firmware, smart bracelets/watches, sensors, heart-rate/SpO2/pulse measurement, schematics, BSP drivers, HAL/LL, RTOS, LVGL, or physical prototype tests, load `references/embedded-stm32-wearable-thesis-guide.md` and plan the paper as an electronics/embedded thesis.
+When the project or user request involves electronics engineering, STM32, LPC/NXP/ARM MCUs, single-chip microcontrollers, embedded firmware, smart bracelets/watches, smart vehicles, smart homes, medical/health instruments, sensors, actuators, schematics, PCB, BSP drivers, HAL/LL, RTOS, LVGL/STemWin, communication modules, IoT/cloud modules, or physical prototype tests, load `references/embedded-stm32-wearable-thesis-guide.md` and plan the paper as an electronics/embedded thesis.
 
-In this mode, prefer the chapter logic from local STM32 wearable references: introduction -> related technology and overall scheme -> hardware system design -> software system design -> system test and result analysis -> conclusion. Do not default to database design, ER diagrams, controllers/services, API tables, or web business workflows unless the actual project contains them.
+In this mode, prefer the chapter logic learned from the local embedded samples: introduction -> requirements/key technologies/overall scheme -> hardware system design -> software/firmware system design -> system test and result analysis -> conclusion. Do not default to database design, ER diagrams, controllers/services, API tables, or web business workflows unless the actual project contains them.
 
-Evidence mapping must prioritize `.ioc`, `main.c`, HAL peripheral initialization, BSP/drivers, sensor algorithms, display/UI tasks, schematics, pin tables, module datasheets, serial/test logs, prototype photos, and measurement records.
+Evidence mapping must prioritize `.ioc`, `main.c`, HAL/LL peripheral initialization, interrupt/timer/ADC/I2C/SPI/UART/CAN/PWM configuration, BSP/drivers, sensor/control algorithms, display/UI tasks, communication protocols, schematics, pin tables, module datasheets, serial/test logs, prototype photos, and measurement records.
 
 ## Inputs To Gather
 
@@ -53,6 +53,7 @@ Evidence mapping must prioritize `.ioc`, `main.c`, HAL peripheral initialization
   - business logic docs
   - SQL schema / migration files
   - entities / DTOs / controllers / services
+  - embedded evidence: `.ioc`, `Core/Src`, `Core/Inc`, BSP/drivers, schematics, pin tables, datasheets, BOM, photos, serial logs, test tables
 - Detection reports when available (`.pdf`, `.docx`, screenshots, extracted text)
 - Required deliverable path(s)
 
@@ -128,6 +129,13 @@ For each chapter, map every major claim to repo evidence:
 - **Security / consistency mechanisms** -> config, service logic, transactional code, locking, signatures, validation
 - **Testing chapter** -> only real screenshots, test classes, manual verification records, or observable system behavior
 
+For embedded/electronics projects, replace the software map with:
+- **Overall scheme** -> project summary, module list, block diagrams, requirements, code/module names
+- **Hardware design** -> schematics, pin tables, peripheral configuration, datasheets, wiring, BOM, photos
+- **Software/firmware design** -> `main.c`, initialization code, drivers, task files, interrupt handlers, algorithm files
+- **Communication/UI/APP/cloud** -> UART/Bluetooth/WiFi/GPS/cloud SDK code, protocol definitions, UI/display files, screenshots
+- **Testing chapter** -> prototype photos, serial logs, measurement tables, comparison records, function-test records, observable device behavior
+
 If a claim cannot be mapped to an evidence source, it cannot appear in the final thesis.
 
 ### Step 5: Produce The Thesis Plan
@@ -146,7 +154,7 @@ Output a handoff package for the composer containing:
 
 When the handoff will drive a live DOCX revision, make it explicit enough that the composer can execute without re-deciding replacement boundaries, preserve lists, or screenshot targets.
 
-The outline should normally include:
+For software engineering projects, the outline should normally include:
 - cover / declarations / abstracts / TOC
 - chapter 1 introduction
 - chapter 2 requirements analysis
@@ -158,6 +166,8 @@ The outline should normally include:
 - acknowledgements
 - appendices if needed
 
+For embedded/electronics projects, use the structure in `references/embedded-stm32-wearable-thesis-guide.md`: introduction, requirements/key technologies/overall scheme, hardware system design, software/firmware system design, system test/result analysis, conclusion.
+
 ### Step 6: Produce A Figure And Screenshot Plan
 
 Only the following figure types are allowed when the user asks for a software engineering undergraduate thesis:
@@ -168,6 +178,15 @@ Only the following figure types are allowed when the user asks for a software en
 - E-R diagram
 - use case diagram
 - real running-system screenshots tied to actual thesis sections
+
+For embedded/electronics undergraduate theses, prefer:
+- system overall block diagram
+- hardware structure block diagram
+- MCU minimum system / module schematic or connection diagram
+- pin assignment and peripheral allocation table
+- main program, acquisition/control, algorithm, communication, and RTOS/task flowcharts
+- prototype, module assembly, serial/debugging, UI/display, APP/cloud screenshots when they come from the real project
+- measurement comparison, error-analysis, function-test, and soft-hardware joint-debugging tables
 
 For every planned figure or screenshot, define:
 - chapter placement
@@ -216,11 +235,12 @@ When the user specifically asks to lower similarity or AIGC:
 
 ## Example Prompts
 
-- `根据当前仓库和学校模板，先给我做一个本科论文定稿规划，只保留代码里能证实的内容。`
-- `我已经手改初稿到正文 2.3 前了，帮我做 keep/rewrite/delete 矩阵，要求保留原数据库 E-R 图和每张表的字段说明。`
+- `根据当前仓库和学校模板，先给我做一个本科论文定稿规划，只保留项目里能证实的内容。`
+- `这是 STM32 项目和一批论文样本，先按电子专业论文结构做证据映射和章节大纲。`
+- `帮我检查这篇嵌入式论文是否脱离了代码、电路和实物测试，把 unsupported claims 列出来。`
+- `我已经手改初稿到正文 2.3 前了，帮我做 keep/rewrite/delete 矩阵，后面按硬件、软件、测试章节重排。`
 - `这是查重报告和 AIGC 报告，先别直接改正文，先把热点页映射到章节并给出重写优先级。`
-- `继续在我现在的 working draft 上做规划，只替换 2.4 之后的正文内容，前面手改部分不要动。`
-- `帮我给论文补一个运行截图规划，说明每张截图对应哪个角色、哪个页面、哪个章节。`
+- `帮我给论文补一套测试与调试规划，说明每张图表对应哪段代码、电路或实测记录。`
 
 ## Output Expectations
 
@@ -229,6 +249,7 @@ Produce:
 - a chapter-by-chapter evidence map
 - a keep / rewrite / delete matrix for the current draft
 - a figure/table/screenshot rebuild plan
+- for embedded/electronics projects: a hardware/software/test evidence map and circuit/flowchart/test-table plan
 - a list of unsupported claims to remove
 - a handoff package for `academic-paper-composer`
 - when reports are supplied: a detection-report triage summary with hotspot pages, mapped sections, and recommended rewrite intensity

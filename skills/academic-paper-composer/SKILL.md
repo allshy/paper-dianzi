@@ -1,13 +1,13 @@
 ---
 name: academic-paper-composer
-description: Use when the user needs to turn a real software engineering / computer science project and an existing thesis draft into a submission-ready undergraduate thesis manuscript. Trigger for requests such as "根据项目把论文改成定稿", "按学校模板排版成最终版", "复制初稿后生成定稿 Word", "为定稿降查重", "根据PaperPass报告降AIGC", "继续在手改初稿上改", "恢复原来的图表和数据库说明", or when academic-paper-strategist has already produced an evidence-backed rewrite plan. Outputs a cleaned manuscript, final DOCX workflow, and a separate rework report.
+description: Use when the user needs to turn a real project and an existing thesis draft into a submission-ready undergraduate thesis manuscript, especially software engineering, computer science, electronics engineering, embedded systems, STM32/MCU firmware, sensors, circuits, IoT devices, smart watches/bracelets, smart vehicles, or prototype-based projects. Trigger for requests such as "根据项目把论文改成定稿", "按学校模板排版成最终版", "复制初稿后生成定稿 Word", "为定稿降查重", "根据PaperPass报告降AIGC", "继续在手改初稿上改", "按电子专业/嵌入式论文规范重写", "恢复原来的图表和硬件测试说明", or when academic-paper-strategist has already produced an evidence-backed rewrite plan. Outputs a cleaned manuscript, final DOCX workflow, and a separate rework report.
 ---
 
 # Academic Paper Composer
 
 ## Overview
 
-This is the writing and finalization skill for Codex-based undergraduate software engineering theses. It consumes the strategist's evidence-backed plan and turns it into a clean, submission-ready manuscript grounded in the real project.
+This is the writing and finalization skill for project-grounded undergraduate theses. It consumes the strategist's evidence-backed plan and turns it into a clean, submission-ready manuscript grounded in the real project, including software repositories, embedded firmware, circuits, prototypes, test records, and existing drafts.
 
 **Companion flow**:
 1. `academic-paper-strategist` - determine structure, evidence map, keep/rewrite/delete scope
@@ -18,13 +18,13 @@ This is the writing and finalization skill for Codex-based undergraduate softwar
 
 This skill is responsible for the thesis content and final assembly logic. It must not claim completion until the copied or user-designated working DOCX has been formatted and checked.
 
-## Embedded STM32 / Electronics Writing Mode
+## Embedded / Electronics Writing Mode
 
-When the strategist handoff or user request involves STM32, single-chip microcontrollers, embedded firmware, smart bracelets/watches, sensors, heart-rate/SpO2/pulse measurement, BSP drivers, HAL/LL, RTOS, LVGL, schematics, or physical prototype tests, load `references/embedded-stm32-wearable-thesis-guide.md`.
+When the strategist handoff or user request involves electronics engineering, STM32, LPC/NXP/ARM MCUs, single-chip microcontrollers, embedded firmware, smart bracelets/watches, smart vehicles, smart homes, medical/health instruments, sensors, actuators, BSP drivers, HAL/LL, RTOS, LVGL/STemWin, schematics, PCB, communication modules, IoT/cloud modules, or physical prototype tests, load `references/embedded-stm32-wearable-thesis-guide.md`.
 
-In this mode, write in an electronics undergraduate thesis style: explain overall scheme, hardware modules, STM32 interfaces, circuit/wiring basis, embedded program flow, sensor acquisition, signal processing algorithms, display/communication logic, and real module tests. Avoid web/software-engineering sections such as database design, ER diagrams, controllers/services, and API endpoint tables unless they are present in the actual project.
+In this mode, write in an electronics undergraduate thesis style: explain overall scheme, hardware modules, MCU interfaces, circuit/wiring basis, firmware flow, sensor acquisition, signal processing/control algorithms, display/communication/APP/cloud logic, and real module tests. Avoid web/software-engineering sections such as database design, ER diagrams, controllers/services, and API endpoint tables unless they are present in the actual project.
 
-Each hardware module should be written as: module role -> device selection -> working principle -> STM32 interface -> circuit/pin description -> design constraints. Each software module should be written as: initialization -> acquisition/control flow -> algorithm/data processing -> output/display/communication -> exception or limitation handling.
+Each hardware module should be written as: module role -> device selection -> working principle -> MCU interface -> circuit/pin description -> design constraints. Each software module should be written as: initialization -> acquisition/control flow -> algorithm/data processing -> output/display/communication -> exception or limitation handling.
 
 ## Required Inputs
 
@@ -133,13 +133,21 @@ In this mode:
 
 Rewrite chapter by chapter using only project-supported evidence.
 
-Typical chapter responsibilities:
+Typical chapter responsibilities for software engineering projects:
 - **Introduction**: background, significance, scope, chapter arrangement
 - **Requirements analysis**: roles, workflows, functional and non-functional requirements
 - **Overall design**: architecture, modules, data design, security/control strategy
 - **Detailed implementation**: real mechanisms from code and config
 - **Testing**: real functional verification and conservative summary
 - **Conclusion**: summarize actual completed work and future improvements
+
+Typical chapter responsibilities for embedded/electronics projects:
+- **Introduction**: application background, design objective, research status, chapter arrangement
+- **Requirements/key technologies/overall scheme**: functions, performance constraints, module selection, signal/control path
+- **Hardware system design**: MCU minimum system, power, sensors, actuators, display/input, communication, pin/interface summary
+- **Software/firmware system design**: initialization, main loop/tasks, drivers, algorithms, UI/display, protocol/cloud/APP flow
+- **Testing and result analysis**: module tests, soft-hardware joint debugging, measurement/comparison tables, limitations
+- **Conclusion**: summarize implemented hardware/software/test work and realistic improvements
 
 For every section:
 - prefer precise engineering wording
@@ -174,6 +182,7 @@ Common salvage cases include:
 - per-table database field-description blocks
 - screenshots already extracted from a valid older manuscript
 - original engineering diagrams that still match the project
+- embedded hardware block diagrams, module schematics, pin tables, prototype photos, serial/debug screenshots, measurement tables, and flowcharts that still match the project
 
 Only redraw through `drawio` when the figure is missing, unsupported, or visually unsuitable.
 
@@ -198,6 +207,14 @@ Good screenshot targets include:
 - resident health-report page for reporting chapter
 - admin appointment / review pages for backend operation chapters
 - admin dashboard for operation summary / running-status sections
+
+For embedded/electronics projects, prefer real device/prototype evidence instead of browser screenshots:
+- prototype/module assembly photos
+- OLED/TFT/LCD display screens
+- serial assistant output
+- oscilloscope/multimeter/waveform screenshots
+- APP/cloud/upper-computer pages connected to the real device
+- IDE build/download/debug evidence only when it supports the testing chapter
 
 ### Step 6: Final DOCX Formatting Through Doc
 
@@ -246,6 +263,8 @@ Do not deliver until all of the following are true:
 - If no formal stress test exists, do not write performance benchmark tables.
 - If no real deployment exists, avoid claims about cluster deployment, production operation, or concurrency scale.
 - If a module is configured but not fully demonstrated, describe it carefully as implemented support rather than proven large-scale capability.
+- For embedded projects, do not invent schematic components, pin numbers, sampling frequency, error rate, accuracy, endurance, tester count, or reference-device comparison data.
+- If no physical measurement exists, write a test plan and mark measurement data as pending manual testing instead of presenting invented results.
 - For high-risk AIGC paragraphs, prefer "rewrite the whole sentence logic" over "swap a few words".
 - When a paragraph still reads like a polished template, reduce polish before you reduce truth: vary sentence length, remove stock transitions, and anchor the wording in the actual repository.
 
@@ -263,11 +282,12 @@ Do not deliver until all of the following are true:
 
 ## Example Prompts
 
-- `继续在我手改的初稿上改，只替换正文 1 引言 到 2.3 前面的内容，目录不要当锚点。`
-- `保留原来的数据库 E-R 图和每张表的字段说明表，再把定稿对应内容补回 working draft。`
+- `继续在我手改的初稿上改，只替换正文 1 引言到 2.3 前面的内容，目录不要当锚点。`
+- `按电子专业论文规范重写硬件设计、软件设计和测试章节，所有芯片、引脚、测试数据都必须来自项目证据。`
+- `保留原来的系统框图、模块电路图和实物测试照片，再把定稿对应内容补回 working draft。`
 - `根据这份最新 AIGC 报告继续降到 10% 以下，只改剩余热点页，不要整篇重写。`
-- `按学校模板把当前 working docx 整理成最终版：标题不要加粗，全文黑色，表格字段说明用五号。`
-- `给论文补系统运行截图，截图要来自真实项目页面，并且单独输出一份改稿说明。`
+- `按学校模板把当前 working docx 整理成最终版：标题不要加粗，全文黑色，图表题注和参考文献按模板来。`
+- `给论文补真实测试图表，图片来自设备屏幕、串口输出、APP连接或实物调试记录，并单独输出改稿说明。`
 
 ## Output Expectations
 

@@ -4,3 +4,4 @@ Thumbs.db
 *.tmp
 .pdf_pages/
 .pdf_runtime_deps/
+.skill_deps/
